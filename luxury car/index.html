@@ -1,0 +1,1067 @@
+<!--
+ULTRA-PREMIUM “Luxury Automotive Design” Website (Single File)
+How to use:
+1) Save this as: index.html
+2) Create a folder: assets/
+3) Put your images inside assets/ and rename to:
+   - hero-dark.jpg   (your dark “ELITE AUTOMOTIVE DESIGN” image)
+   - hero-orange.jpg (your orange car montage image)
+4) Open index.html in a browser.
+
+No brand names. 100% original studio-style layout.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Elite Automotive Design Studio</title>
+  <meta name="description" content="Cinematic, luxury automotive visuals for premium brands, dealers, and campaigns." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <style>
+    :root{
+      --bg:#070707;
+      --panel:#0e0e10;
+      --panel2:#111115;
+      --text:#f5f5f7;
+      --muted:#b6b6be;
+      --line:rgba(255,255,255,.08);
+      --accent:#ff7a18;
+      --accent2:#ffb24a;
+      --good:#46f0a0;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 22px;
+      --radius2: 28px;
+      --max: 1180px;
+      --ease: cubic-bezier(.2,.9,.2,1);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 900px at 70% 0%, rgba(255,122,24,.18), transparent 60%),
+                  radial-gradient(900px 700px at 20% 10%, rgba(255,178,74,.10), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      letter-spacing:.2px;
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+    button{ font:inherit; }
+
+    /* --- Ambient glow lines --- */
+    .glowline{
+      position:absolute; inset:auto;
+      height:2px; width:520px;
+      background: linear-gradient(90deg, transparent, rgba(255,122,24,.65), transparent);
+      filter: blur(.2px);
+      opacity:.55;
+      pointer-events:none;
+      transform: rotate(-8deg);
+    }
+    .glowline.g1{ top:110px; left:-120px; width:680px; opacity:.45; }
+    .glowline.g2{ top:220px; right:-220px; width:820px; opacity:.55; transform:rotate(12deg); }
+    .glowline.g3{ bottom:140px; left:10%; width:720px; opacity:.35; transform:rotate(6deg); }
+
+    /* --- Container --- */
+    .wrap{ width:min(var(--max), calc(100% - 40px)); margin:0 auto; position:relative; }
+
+    /* --- Top Nav --- */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(7,7,7,.78), rgba(7,7,7,.35));
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav .inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      user-select:none;
+    }
+    .mark{
+      width:36px; height:36px; border-radius:14px;
+      background:
+        radial-gradient(12px 12px at 25% 30%, rgba(255,255,255,.35), transparent 60%),
+        radial-gradient(24px 24px at 70% 70%, rgba(255,178,74,.45), transparent 60%),
+        linear-gradient(135deg, rgba(255,122,24,1), rgba(255,178,74,1));
+      box-shadow: 0 12px 30px rgba(255,122,24,.18);
+    }
+    .brand b{ font-weight:800; letter-spacing:.7px; }
+    .brand span{ color:var(--muted); font-size:12px; display:block; margin-top:2px; letter-spacing:.3px; }
+    .navlinks{
+      display:flex; align-items:center; gap:18px;
+      font-size:13px;
+      color:rgba(245,245,247,.92);
+    }
+    .navlinks a{
+      padding:8px 10px;
+      border-radius:12px;
+      transition: background .2s var(--ease), color .2s var(--ease);
+      color:rgba(245,245,247,.85);
+    }
+    .navlinks a:hover{ background: rgba(255,255,255,.06); color:var(--text); }
+
+    .cta{
+      display:flex; align-items:center; gap:10px;
+    }
+    .btn{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      padding:10px 14px;
+      border-radius:14px;
+      cursor:pointer;
+      transition: transform .2s var(--ease), background .2s var(--ease), border .2s var(--ease);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      font-weight:650;
+      font-size:13px;
+      letter-spacing:.25px;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); }
+    .btn.primary{
+      border:1px solid rgba(255,122,24,.55);
+      background: linear-gradient(135deg, rgba(255,122,24,.95), rgba(255,178,74,.85));
+      color:#0a0a0a;
+      box-shadow: 0 18px 55px rgba(255,122,24,.18);
+    }
+    .btn.primary:hover{ transform: translateY(-1px) scale(1.01); }
+
+    .hamburger{ display:none; }
+
+    /* --- Hero --- */
+    header.hero{
+      position:relative;
+      padding: 42px 0 28px;
+      overflow:hidden;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .heroLeft{
+      padding:26px;
+      border-radius: var(--radius2);
+      background:
+        radial-gradient(700px 380px at 20% 0%, rgba(255,122,24,.22), transparent 60%),
+        radial-gradient(520px 320px at 95% 20%, rgba(255,178,74,.12), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow: var(--shadow);
+      position:relative;
+      min-height: 460px;
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:12px;
+      color:rgba(245,245,247,.85);
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      padding:8px 12px;
+      border-radius: 999px;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: var(--good);
+      box-shadow: 0 0 0 6px rgba(70,240,160,.12);
+    }
+    h1{
+      margin:18px 0 10px;
+      font-size: clamp(34px, 4.4vw, 56px);
+      line-height:1.05;
+      letter-spacing:-.8px;
+    }
+    .grad{
+      background: linear-gradient(135deg, #fff, rgba(255,255,255,.72), rgba(255,178,74,.95));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .sub{
+      color: rgba(245,245,247,.78);
+      font-size: 15px;
+      line-height:1.65;
+      max-width: 58ch;
+      margin: 0 0 18px;
+    }
+    .heroActions{
+      display:flex; flex-wrap:wrap; gap:12px;
+      margin-top: 14px;
+    }
+    .pillRow{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top: 18px;
+    }
+    .pill{
+      font-size:12px;
+      color: rgba(245,245,247,.82);
+      background: rgba(0,0,0,.25);
+      border: 1px solid rgba(255,255,255,.08);
+      padding:8px 10px;
+      border-radius: 999px;
+    }
+
+    /* Right hero collage */
+    .heroRight{
+      display:grid;
+      grid-template-rows: 1fr 1fr;
+      gap:22px;
+      min-height: 460px;
+    }
+    .card{
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card .img{
+      position:absolute; inset:0;
+      background-size:cover;
+      background-position:center;
+      filter: contrast(1.07) saturate(1.05);
+      transform: scale(1.03);
+    }
+    .card::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(7,7,7,.20), rgba(7,7,7,.70));
+      pointer-events:none;
+    }
+    .card .label{
+      position:absolute; left:16px; right:16px; bottom:14px;
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:10px;
+      z-index:2;
+    }
+    .label b{
+      font-size:14px;
+      letter-spacing:.35px;
+    }
+    .label span{
+      font-size:12px; color:rgba(245,245,247,.70);
+    }
+    .badge{
+      font-size:11px;
+      color:#0a0a0a;
+      background: linear-gradient(135deg, rgba(255,122,24,.95), rgba(255,178,74,.9));
+      padding:8px 10px;
+      border-radius: 999px;
+      font-weight:800;
+      letter-spacing:.5px;
+      box-shadow: 0 18px 45px rgba(255,122,24,.15);
+      white-space:nowrap;
+    }
+
+    /* --- Sections --- */
+    section{ padding: 52px 0; position:relative; }
+    .secHead{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:16px;
+      margin-bottom: 18px;
+    }
+    .secHead h2{
+      margin:0;
+      font-size: 26px;
+      letter-spacing:-.35px;
+    }
+    .secHead p{
+      margin:0;
+      color:rgba(245,245,247,.70);
+      max-width: 60ch;
+      font-size: 13px;
+      line-height:1.55;
+    }
+
+    /* --- Portfolio --- */
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+    }
+    .shot{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+      aspect-ratio: 16 / 11;
+    }
+    .shot .img{
+      position:absolute; inset:0;
+      background-size:cover;
+      background-position:center;
+      transform: scale(1.04);
+      transition: transform .6s var(--ease);
+      filter: contrast(1.06) saturate(1.06);
+    }
+    .shot:hover .img{ transform: scale(1.08); }
+    .shot::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(7,7,7,.20), rgba(7,7,7,.78));
+      opacity:.95;
+    }
+    .shot .meta{
+      position:absolute; inset:auto 14px 14px 14px;
+      z-index:2;
+      display:flex; align-items:flex-end; justify-content:space-between; gap:12px;
+    }
+    .meta .t b{ display:block; font-size:13px; letter-spacing:.25px; }
+    .meta .t span{ display:block; color:rgba(245,245,247,.72); font-size:12px; margin-top:4px; }
+    .meta .chip{
+      font-size:11px; color:rgba(245,245,247,.78);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      padding:8px 10px;
+      border-radius: 999px;
+      white-space:nowrap;
+    }
+
+    /* --- Packages --- */
+    .pricing{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+    }
+    .priceCard{
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .priceCard.featured{
+      border-color: rgba(255,122,24,.35);
+      background:
+        radial-gradient(480px 240px at 50% -20%, rgba(255,122,24,.25), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      transform: translateY(-4px);
+    }
+    .tier{
+      display:flex; align-items:center; justify-content:space-between;
+      margin-bottom: 6px;
+    }
+    .tier b{ letter-spacing:.4px; }
+    .tier .tag{
+      font-size:11px; padding:7px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color: rgba(245,245,247,.78);
+    }
+    .money{
+      margin:10px 0 8px;
+      font-size: 34px;
+      letter-spacing:-.6px;
+    }
+    .money small{ font-size:12px; color:rgba(245,245,247,.65); letter-spacing:.25px; }
+    .desc{
+      margin:0 0 14px;
+      color: rgba(245,245,247,.74);
+      line-height:1.6;
+      font-size:13px;
+    }
+    ul.features{ list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+    .features li{
+      display:flex; gap:10px; align-items:flex-start;
+      color: rgba(245,245,247,.80);
+      font-size: 13px;
+      line-height:1.4;
+    }
+    .check{
+      width:18px; height:18px; border-radius:8px;
+      background: rgba(70,240,160,.14);
+      border:1px solid rgba(70,240,160,.28);
+      display:grid; place-items:center;
+      margin-top:1px;
+      flex:0 0 auto;
+    }
+    .check svg{ width:12px; height:12px; fill: var(--good); }
+    .mini{
+      margin-top:14px;
+      display:flex; align-items:center; justify-content:space-between;
+      color: rgba(245,245,247,.65);
+      font-size: 12px;
+      gap:10px;
+      border-top:1px solid rgba(255,255,255,.06);
+      padding-top: 14px;
+    }
+    .mini .strong{ color:rgba(245,245,247,.90); font-weight:700; }
+
+    /* --- Process --- */
+    .process{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+    }
+    .step{
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .num{
+      width:42px; height:42px; border-radius:16px;
+      background: rgba(255,122,24,.14);
+      border:1px solid rgba(255,122,24,.25);
+      display:grid; place-items:center;
+      font-weight:900;
+      letter-spacing:.3px;
+      box-shadow: 0 18px 50px rgba(255,122,24,.10);
+      margin-bottom:12px;
+    }
+    .step b{ display:block; font-size:14px; letter-spacing:.25px; }
+    .step p{ margin:8px 0 0; color:rgba(245,245,247,.70); line-height:1.6; font-size:13px; }
+
+    /* --- FAQ --- */
+    .faq{
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    details{
+      border-top:1px solid rgba(255,255,255,.06);
+      padding: 16px 18px;
+    }
+    details:first-child{ border-top:0; }
+    summary{
+      cursor:pointer;
+      list-style:none;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .ans{
+      margin-top:10px;
+      color: rgba(245,245,247,.70);
+      line-height:1.65;
+      font-size:13px;
+      max-width: 90ch;
+    }
+    .caret{
+      width:34px; height:34px; border-radius:14px;
+      display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      transition: transform .25s var(--ease);
+      flex:0 0 auto;
+    }
+    details[open] .caret{ transform: rotate(180deg); }
+
+    /* --- Contact --- */
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr .9fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    .panel{
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .panel h3{ margin:0 0 10px; letter-spacing:-.25px; }
+    .panel p{ margin:0 0 14px; color:rgba(245,245,247,.72); line-height:1.6; font-size:13px; }
+    form{
+      display:grid;
+      gap:10px;
+    }
+    .row2{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+    input, textarea{
+      width:100%;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.25);
+      color: var(--text);
+      padding:12px 12px;
+      outline:none;
+      transition: border .2s var(--ease), transform .2s var(--ease);
+      font-size:13px;
+    }
+    input:focus, textarea:focus{ border-color: rgba(255,122,24,.45); }
+    textarea{ min-height: 120px; resize: vertical; }
+    .note{
+      color: rgba(245,245,247,.60);
+      font-size: 12px;
+      line-height:1.5;
+      margin-top: 10px;
+    }
+    .stat{
+      display:grid; gap:10px; margin-top:10px;
+    }
+    .statBox{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.22);
+      padding:12px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .statBox b{ letter-spacing:.2px; }
+    .statBox span{ color:rgba(245,245,247,.70); font-size:12px; }
+
+    /* --- Footer --- */
+    footer{
+      padding: 32px 0 44px;
+      color: rgba(245,245,247,.55);
+      font-size: 12px;
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+    .foot{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      flex-wrap:wrap;
+    }
+
+    /* --- Reveal Animations --- */
+    .reveal{
+      opacity:0;
+      transform: translateY(14px);
+      transition: opacity .8s var(--ease), transform .8s var(--ease);
+      will-change: opacity, transform;
+    }
+    .reveal.show{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 980px){
+      .heroGrid{ grid-template-columns: 1fr; }
+      .heroRight{ grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; min-height:auto; }
+      .heroLeft{ min-height:auto; }
+      .pricing, .process, .grid3{ grid-template-columns: 1fr; }
+      .contact{ grid-template-columns: 1fr; }
+      .navlinks{ display:none; }
+      .hamburger{
+        display:inline-flex;
+        width:44px; height:44px; border-radius:16px;
+        align-items:center; justify-content:center;
+        border:1px solid rgba(255,255,255,.10);
+        background: rgba(255,255,255,.04);
+        cursor:pointer;
+      }
+      .mobile{
+        display:none;
+        border-top:1px solid rgba(255,255,255,.06);
+        padding: 10px 0 14px;
+      }
+      .mobile a{
+        display:block;
+        padding:10px 10px;
+        border-radius:14px;
+        color: rgba(245,245,247,.86);
+      }
+      .mobile a:hover{ background: rgba(255,255,255,.06); }
+      .mobile.show{ display:block; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="glowline g1"></div>
+  <div class="glowline g2"></div>
+  <div class="glowline g3"></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="wrap">
+      <div class="inner">
+        <a class="brand" href="#top" aria-label="Home">
+          <div class="mark" aria-hidden="true"></div>
+          <div>
+            <b>ELITE STUDIO</b>
+            <span>Automotive Design</span>
+          </div>
+        </a>
+
+        <div class="navlinks" aria-label="Primary navigation">
+          <a href="#work">Work</a>
+          <a href="#packages">Packages</a>
+          <a href="#process">Process</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="cta">
+          <button class="btn" id="copyEmailBtn" type="button" title="Copy email">Copy Email</button>
+          <a class="btn primary" href="#contact">Start a Project</a>
+          <button class="hamburger" id="menuBtn" type="button" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="rgba(245,245,247,.92)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile" id="mobileMenu">
+        <a href="#work">Work</a>
+        <a href="#packages">Packages</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="heroGrid">
+        <div class="heroLeft reveal">
+          <div class="kicker">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Luxury visuals • Cinematic direction • Built to convert</span>
+          </div>
+
+          <h1>
+            <span class="grad">Elite automotive visuals</span><br />
+            engineered for premium brands.
+          </h1>
+
+          <p class="sub">
+            Studio-grade design for dealerships, performance brands, and high-end campaigns.
+            Bold composition, cinematic lighting, and clean brand hierarchy—no templates, no shortcuts.
+          </p>
+
+          <div class="heroActions">
+            <a class="btn primary" href="#packages">View Packages</a>
+            <a class="btn" href="#work">See Work</a>
+          </div>
+
+          <div class="pillRow">
+            <div class="pill">High-resolution delivery</div>
+            <div class="pill">Ad-ready formats</div>
+            <div class="pill">Premium retouching</div>
+            <div class="pill">Campaign consistency</div>
+          </div>
+        </div>
+
+        <div class="heroRight">
+          <div class="card reveal" style="min-height:220px;">
+            <div class="img" style="background-image:url('assets/hero-dark.jpg');"></div>
+            <div class="label">
+              <div>
+                <b>Studio Intro Visual</b>
+                <span>Luxury • Impact • Authority</span>
+              </div>
+              <div class="badge">CINEMATIC</div>
+            </div>
+          </div>
+
+          <div class="card reveal" style="min-height:220px;">
+            <div class="img" style="background-image:url('assets/hero-orange.jpg');"></div>
+            <div class="label">
+              <div>
+                <b>Hero Campaign Visual</b>
+                <span>Scroll-stopping composition</span>
+              </div>
+              <div class="badge">PREMIUM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="secHead reveal">
+        <div>
+          <h2>Featured Work</h2>
+          <p>Replace these with your strongest portfolio visuals. Keep it minimal, cinematic, premium.</p>
+        </div>
+        <a class="btn" href="#contact">Request a Concept</a>
+      </div>
+
+      <div class="grid3">
+        <div class="shot reveal">
+          <div class="img" style="background-image:url('assets/hero-orange.jpg');"></div>
+          <div class="meta">
+            <div class="t">
+              <b>Launch Visual</b>
+              <span>Luxury campaign poster</span>
+            </div>
+            <div class="chip">Poster</div>
+          </div>
+        </div>
+        <div class="shot reveal">
+          <div class="img" style="background-image:url('assets/hero-dark.jpg');"></div>
+          <div class="meta">
+            <div class="t">
+              <b>Ad Creative Set</b>
+              <span>Multi-format exports</span>
+            </div>
+            <div class="chip">Ads</div>
+          </div>
+        </div>
+        <div class="shot reveal">
+          <div class="img" style="background-image:url('assets/hero-orange.jpg');"></div>
+          <div class="meta">
+            <div class="t">
+              <b>Brand Visual System</b>
+              <span>Consistent luxury identity</span>
+            </div>
+            <div class="chip">Branding</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages">
+    <div class="wrap">
+      <div class="secHead reveal">
+        <div>
+          <h2>Packages</h2>
+          <p>Clear options, premium delivery. The Standard tier is designed to convert best.</p>
+        </div>
+      </div>
+
+      <div class="pricing">
+        <div class="priceCard reveal">
+          <div class="tier">
+            <b>Starter • Elite Visual</b>
+            <span class="tag">Best for quick promos</span>
+          </div>
+          <div class="money">$199 <small>/ project</small></div>
+          <p class="desc">High-end automotive design to elevate your brand presence fast.</p>
+          <ul class="features">
+            <li><span class="check"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg></span>1 premium visual design</li>
+            <li><span class="check"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg></span>2 revisions</li>
+            <li><span class="check"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg></span>High-resolution exports</li>
+            <li><span class="check"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg></span>Source file included</li>
+          </ul>
+          <div class="mini">
+            <span><span class="strong">Delivery:</span> 2–3 days</span>
+            <span><span class="strong">Hours:</span> 4–6</span>
+          </div>
+        </div>
+
+        <div class="priceCard featured reveal">
+          <div class="tier">
+            <b>Standard • Performance Campaign</b>
+            <span class="tag">Most Popular</span>
+          </div>
+          <div class="money">$549 <small>/ campaign</small></div>
+          <p class="desc">Premium campaign visuals designed to boost engagement and sales.</p>
+          <ul class="features">
+            <li><span class="check"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg></span>3 premium designs</li>
+            <li><span class="check"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg></span>Cinematic lighting + typography</li>
+            <li><span class="check"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg></span>Ad-optimized versions</li>
+            <li><span class="check"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg></span>4 revisions</li>
+            <li><span class="check"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg></span>Source files included</li>
+          </ul>
+          <div class="mini">
+            <span><span class="strong">Delivery:</span> 4–6 days</span>
+            <span><span class="strong">Hours:</span> 10–15</span>
+          </div>
+        </div>
+
+        <div class="priceCard reveal">
+          <div class="tier">
+            <b>Advanced • Luxury Brand Package</b>
+            <span class="tag">For serious brands</span>
+          </div>
+          <div class="money">$1,499 <small>/ package</small></div>
+          <p class="desc">Full luxury automotive campaign for brands ready to dominate.</p>
+          <ul class="features">
+            <li><span class="check"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg></span>6–10 custom visuals</li>
+            <li><span class="check"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg></span>Full campaign direction</li>
+            <li><span class="check"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg></span>Platform formats + ad cuts</li>
+            <li><span class="check"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg></span>6 revisions</li>
+            <li><span class="check"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></svg></span>Strategy consultation</li>
+          </ul>
+          <div class="mini">
+            <span><span class="strong">Delivery:</span> 7–14 days</span>
+            <span><span class="strong">Hours:</span> 25–40</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="secHead reveal">
+        <div>
+          <h2>Process</h2>
+          <p>Premium results come from a premium workflow: clarity, concept, execution.</p>
+        </div>
+      </div>
+
+      <div class="process">
+        <div class="step reveal">
+          <div class="num">01</div>
+          <b>Brief & Asset Review</b>
+          <p>We align on goals, audience, platform sizes, and brand tone. I review assets and set the visual direction.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">02</div>
+          <b>Concept & Layout Creation</b>
+          <p>I build a cinematic composition with luxury hierarchy—lighting, contrast, typography, and focal control.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">03</div>
+          <b>Refinement & Delivery</b>
+          <p>We refine details, polish the final look, and deliver high-res files + formats ready for ads and social.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="secHead reveal">
+        <div>
+          <h2>FAQ</h2>
+          <p>Luxury-agency clarity. Clean expectations. Premium outcomes.</p>
+        </div>
+      </div>
+
+      <div class="faq reveal">
+        <details open>
+          <summary>
+            What do you need to start?
+            <span class="caret" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M7 10l5 5 5-5" stroke="rgba(245,245,247,.92)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </summary>
+          <div class="ans">
+            Car images (best quality), logo (if applicable), brand colors, goal (ads/social/launch), required sizes, and any text to include.
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            Do you do template work?
+            <span class="caret" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M7 10l5 5 5-5" stroke="rgba(245,245,247,.92)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </summary>
+          <div class="ans">
+            No. Every visual is built from scratch to match your brand, market, and campaign objective.
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            Can you optimize for ads and platforms?
+            <span class="caret" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M7 10l5 5 5-5" stroke="rgba(245,245,247,.92)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </summary>
+          <div class="ans">
+            Yes. I deliver formats for Instagram, Facebook ads, web banners, and print specs when needed—clean and sharp across placements.
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            Do you offer long-term retainers?
+            <span class="caret" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M7 10l5 5 5-5" stroke="rgba(245,245,247,.92)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </summary>
+          <div class="ans">
+            Yes—ideal for dealerships, agencies, and brands needing consistent high-end creatives month-to-month.
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            How do revisions work?
+            <span class="caret" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M7 10l5 5 5-5" stroke="rgba(245,245,247,.92)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </summary>
+          <div class="ans">
+            Revisions cover refinements to layout, text, color balance, and polish. Major scope changes are quoted separately to protect quality.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="secHead reveal">
+        <div>
+          <h2>Start a Project</h2>
+          <p>Send your details and I’ll reply with a clear plan, timeline, and next steps.</p>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div class="panel reveal">
+          <h3>Project Request</h3>
+          <p>Fill this form and it will open your email client with a pre-written brief.</p>
+
+          <form id="briefForm">
+            <div class="row2">
+              <input required name="name" placeholder="Your name" />
+              <input required name="email" type="email" placeholder="Your email" />
+            </div>
+            <div class="row2">
+              <input name="brand" placeholder="Brand / Company" />
+              <input name="platform" placeholder="Platform (IG / Ads / Web / Print)" />
+            </div>
+            <textarea required name="message" placeholder="Tell me your goal, deadline, and what you need designed..."></textarea>
+
+            <button class="btn primary" type="submit">Send Brief</button>
+            <div class="note">
+              Tip: Include image links (Google Drive/Dropbox) and required sizes for the fastest start.
+            </div>
+          </form>
+        </div>
+
+        <div class="panel reveal">
+          <h3>Studio Info</h3>
+          <p>Position yourself as a premium partner. Keep this section concise and confident.</p>
+
+          <div class="stat">
+            <div class="statBox">
+              <b>Response Time</b>
+              <span>Within 12–24 hours</span>
+            </div>
+            <div class="statBox">
+              <b>Deliverables</b>
+              <span>High-res + ad formats</span>
+            </div>
+            <div class="statBox">
+              <b>Workflow</b>
+              <span>Brief → Concept → Polish</span>
+            </div>
+          </div>
+
+          <div class="note" style="margin-top:14px;">
+            <b>Email:</b> <span id="studioEmail">yourname@email.com</span><br/>
+            <b>Location:</b> Remote / Worldwide<br/>
+            <b>Availability:</b> Open for premium campaigns & retainers
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>© <span id="year"></span> Elite Automotive Design Studio. All rights reserved.</div>
+        <div style="display:flex; gap:10px;">
+          <a class="btn" href="#top" style="padding:8px 12px;">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== CONFIG (EDIT THESE) ======
+    const STUDIO_EMAIL = "yourname@email.com"; // <-- change this
+    const STUDIO_NAME  = "Elite Automotive Design Studio";
+
+    // ====== INIT ======
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("studioEmail").textContent = STUDIO_EMAIL;
+
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (menuBtn) {
+      menuBtn.addEventListener("click", () => mobileMenu.classList.toggle("show"));
+      mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileMenu.classList.remove("show")));
+    }
+
+    // Copy email button
+    document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(STUDIO_EMAIL);
+        const btn = document.getElementById("copyEmailBtn");
+        const old = btn.textContent;
+        btn.textContent = "Copied ✓";
+        setTimeout(() => btn.textContent = old, 1200);
+      } catch(e){
+        alert("Copy failed. Email: " + STUDIO_EMAIL);
+      }
+    });
+
+    // Reveal on scroll (premium subtle)
+    const els = Array.from(document.querySelectorAll(".reveal"));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("show");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    els.forEach(el => io.observe(el));
+
+    // Contact form -> opens mailto with formatted brief
+    document.getElementById("briefForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = (fd.get("name") || "").toString().trim();
+      const email = (fd.get("email") || "").toString().trim();
+      const brand = (fd.get("brand") || "").toString().trim();
+      const platform = (fd.get("platform") || "").toString().trim();
+      const msg = (fd.get("message") || "").toString().trim();
+
+      const subject = encodeURIComponent("Project Request — Luxury Automotive Visuals");
+      const body =
+        `Hello ${STUDIO_NAME},%0D%0A%0D%0A` +
+        `My name: ${name}%0D%0A` +
+        `My email: ${email}%0D%0A` +
+        `Brand/Company: ${brand}%0D%0A` +
+        `Platform/Usage: ${platform}%0D%0A%0D%0A` +
+        `Project Details:%0D%0A${encodeURIComponent(msg)}%0D%0A%0D%0A` +
+        `Assets/Links (Drive/Dropbox): %0D%0A` +
+        `Deadline: %0D%0A` +
+        `Required Sizes: %0D%0A%0D%0A` +
+        `Thanks!`;
+
+      window.location.href = `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${body}`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
